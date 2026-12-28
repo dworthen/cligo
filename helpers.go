@@ -93,6 +93,30 @@ func getIntFlags(valuesStr []string, name string) ([]int, error) {
 	return values, nil
 }
 
+func getInt32Flags(valuesStr []string, name string) ([]int32, error) {
+	values := []int32{}
+	for _, v := range valuesStr {
+		intVal, err := strconv.ParseInt(v, 10, 32)
+		if err != nil {
+			return nil, fmt.Errorf("invalid int32 value for flag %s: %s", name, v)
+		}
+		values = append(values, int32(intVal))
+	}
+	return values, nil
+}
+
+func getInt64Flags(valuesStr []string, name string) ([]int64, error) {
+	values := []int64{}
+	for _, v := range valuesStr {
+		intVal, err := strconv.ParseInt(v, 10, 64)
+		if err != nil {
+			return nil, fmt.Errorf("invalid int64 value for flag %s: %s", name, v)
+		}
+		values = append(values, intVal)
+	}
+	return values, nil
+}
+
 func getUintFlags(valuesStr []string, name string) ([]uint, error) {
 	intValues, err := getIntFlags(valuesStr, name)
 	if err != nil {

@@ -105,7 +105,9 @@ type flags struct {
 
 ### Supported types
 
-`string`, `int`, `uint`, `float32`, `float64`, `bool`, and slices of each (`[]string`, `[]int`, …).
+`string`, `int`, `int32`, `int64`, `uint`, `float32`, `float64`, `bool`, and slices of each (`[]string`, `[]int`, `[]int64`, …).
+
+`int32` and `int64` values are validated against their type's range. For example, passing `3000000000` to an `int32` flag returns an error.
 
 - **Value flags** take the next argument as their value: `--output out.txt` or `-o out.txt`.
 - **Boolean flags** are set to `true` when present: `--verbose` or `-v`.

@@ -154,6 +154,60 @@ func (c *command[T]) getFlags(flagArgs []string, opts options) (T, error) {
 					flagsStruct.FieldByName(field.Name).SetInt(int64(flagValues[0]))
 				}
 			}
+		case "int32":
+			strFlagValues, err := getStringFlags(flagArgs, []string{fd.Flag, fd.Short})
+			if err != nil {
+				return flags, err
+			}
+
+			if len(strFlagValues) == 0 && fd.Env != "" {
+				envValue := os.Getenv(fd.Env)
+				if envValue != "" {
+					strFlagValues = strings.Split(envValue, ",")
+				}
+			}
+
+			flagValues, err := getInt32Flags(strFlagValues, fd.Flag)
+			if err != nil {
+				return flags, err
+			}
+
+			if len(flagValues) > 0 {
+				allFlags[fd.Flag] = true
+				allFlags[fd.Short] = true
+				if isSlice {
+					flagsStruct.FieldByName(field.Name).Set(reflect.ValueOf(flagValues))
+				} else {
+					flagsStruct.FieldByName(field.Name).SetInt(int64(flagValues[0]))
+				}
+			}
+		case "int64":
+			strFlagValues, err := getStringFlags(flagArgs, []string{fd.Flag, fd.Short})
+			if err != nil {
+				return flags, err
+			}
+
+			if len(strFlagValues) == 0 && fd.Env != "" {
+				envValue := os.Getenv(fd.Env)
+				if envValue != "" {
+					strFlagValues = strings.Split(envValue, ",")
+				}
+			}
+
+			flagValues, err := getInt64Flags(strFlagValues, fd.Flag)
+			if err != nil {
+				return flags, err
+			}
+
+			if len(flagValues) > 0 {
+				allFlags[fd.Flag] = true
+				allFlags[fd.Short] = true
+				if isSlice {
+					flagsStruct.FieldByName(field.Name).Set(reflect.ValueOf(flagValues))
+				} else {
+					flagsStruct.FieldByName(field.Name).SetInt(flagValues[0])
+				}
+			}
 		case "uint":
 			strFlagValues, err := getStringFlags(flagArgs, []string{fd.Flag, fd.Short})
 			if err != nil {

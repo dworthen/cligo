@@ -12,6 +12,8 @@ type myFlags struct {
 	Files      []string `cligo:"env=TESTING_FILES,short=f,description=list of files"`
 	OldeEnough bool     `cligo:"short=o,description=whether the entity is old enough"`
 	Score      float64  `cligo:"env=TESTING_SCORE,short=s,description=score of the entity"`
+	Count      int32    `cligo:"env=TESTING_COUNT,short=c,description=count of the entity"`
+	Count64    int64    `cligo:"env=TESTING_COUNT64,short=C,description=count64 of the entity"`
 }
 
 func main() {
@@ -32,8 +34,10 @@ func main() {
 		cligo.WithDescription[myFlags]("Start the entity"),
 		cligo.WithArgs[myFlags]("<name> [age]"),
 		cligo.WithFlags(myFlags{
-			Age:   30,
-			Files: []string{"file1.txt", "file2.txt"},
+			Age:     30,
+			Files:   []string{"file1.txt", "file2.txt"},
+			Count:   5,
+			Count64: 10,
 		}),
 		cligo.WithRun(func(args []string, flags myFlags) error {
 			fmt.Printf("Running command with args: %v and flags: %+v\n", args, flags)
